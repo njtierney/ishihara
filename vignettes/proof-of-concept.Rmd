@@ -16,7 +16,6 @@ knitr::opts_chunk$set(
 
 ```{r pkgs}
 library(dplyr)
-library(purrr)
 library(sf)
 library(packcircles)
 library(ggplot2)
@@ -84,4 +83,3 @@ gg_ishihara <- ggplot(overlayed_circle) +
 ```{r plot-multiple-colours}
 gg_ishihara + scale_fill_viridis_d()
 ```
-
