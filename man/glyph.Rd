@@ -4,22 +4,22 @@
 \alias{glyph}
 \title{Create a text polygon}
 \usage{
-glyph(glyph, family = "serif", face = "regular", nseg = 10)
+glyph(glyph, family = "serif", face = "regular", tolerance = 0.02)
 }
 \arguments{
 \item{glyph}{text input - use only one character}
 
-\item{family}{font family - see \code{\link[sysfonts:font_families]{sysfonts::font_families()}}}
+\item{family}{font family - see \code{\link[systemfonts:system_fonts]{systemfonts::system_fonts()}}}
 
 \item{face}{Font face, possible values are "regular", "bold", "italic" and
 "bolditalic".}
 
-\item{nseg}{The number of line segments to approximate a piece of curve in
-the outline. The larger nseg is, the smoother text outlines would be.
-Usually a value between 5~20 would be enough.}
+\item{tolerance}{The deviation tolerance for decomposing bezier curves of
+the glyph. Smaller values give smoother text outlines. The default of
+0.02 is usually enough.}
 }
 \value{
-tibble with columns \code{x}, \code{y}, and \code{glyph}
+tibble with columns \code{glyph}, \code{contour}, \code{x}, and \code{y}
 }
 \description{
 Create a text polygon

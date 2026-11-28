@@ -31,7 +31,7 @@ cast_font_sf <- function(font_df) {
   # perhaps rename cast_glyph_sf
   font_df |>
     sf::st_as_sf(coords = c("x", "y")) |>
-    dplyr::group_by(glyph) |>
+    dplyr::group_by(glyph, contour) |>
     dplyr::summarise(do_union = FALSE) |>
     sf::st_cast("POLYGON") |>
     dplyr::ungroup()
