@@ -12,21 +12,21 @@
 #'
 #' @examples
 #' glyph("s")
-glyph <- function(glyph,
-                  family = "serif",
-                  face = "regular",
-                  nseg = 10) {
-
-  if (nchar(glyph) > 1){
-    stop("'glyph' only takes one character, input '",
-         glyph,
-         "' is more than one character")
+glyph <- function(glyph, family = "serif", face = "regular", nseg = 10) {
+  if (nchar(glyph) > 1) {
+    stop(
+      "'glyph' only takes one character, input '",
+      glyph,
+      "' is more than one character"
+    )
   }
 
-  fontr::glyph_polygon(ch = glyph,
-                       family = family,
-                       face = face,
-                       nseg = nseg) %>%
+  fontr::glyph_polygon(
+    ch = glyph,
+    family = family,
+    face = face,
+    nseg = nseg
+  ) %>%
     dplyr::mutate(glyph = glyph) %>%
     tibble::as_tibble()
 }

@@ -8,10 +8,9 @@
 #' @examples
 #' packed_poly <- create_poly_packings(areas = c(1:2), n_points = 3)
 #' cast_packing_poly(packed_poly)
-cast_packing_poly <- function(poly_packing){
+cast_packing_poly <- function(poly_packing) {
   # perhaps rename "cast_circle_sf"
-  sf::st_as_sf(poly_packing,
-               coords = c("x", "y")) %>%
+  sf::st_as_sf(poly_packing, coords = c("x", "y")) %>%
     dplyr::group_by(id) %>%
     dplyr::summarise(do_union = FALSE) %>%
     sf::st_cast("POLYGON") %>%
@@ -28,7 +27,7 @@ cast_packing_poly <- function(poly_packing){
 #' @examples
 #' letter_s <- glyph("s")
 #' letter_s_sf <- cast_font_sf(letter_s)
-cast_font_sf <- function(font_df){
+cast_font_sf <- function(font_df) {
   # perhaps rename cast_glyph_sf
   font_df %>%
     sf::st_as_sf(coords = c("x", "y")) %>%

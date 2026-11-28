@@ -10,7 +10,7 @@
 #' @examples
 #' circle_sf <- create_circle_plate() %>% cast_packing_poly()
 #' glyph_sf <- glyph("s") %>% cast_font_sf()
-overlay_text_in_circle <- function(circle_sf, glyph_sf){
+overlay_text_in_circle <- function(circle_sf, glyph_sf) {
   # perhaps rename, "find_intersects(x, y)"
   circle_sf %>%
     dplyr::mutate(in_text = is_sf_intersects(circle_sf, glyph_sf))
