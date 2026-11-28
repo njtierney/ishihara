@@ -19,6 +19,6 @@ overlay_text_in_circle(circle_sf, glyph_sf)
 Overlay text over circle packings and identify intersections
 }
 \examples{
-circle_sf <- create_circle_plate() \%>\% cast_packing_poly()
-glyph_sf <- glyph("s") \%>\% cast_font_sf()
+circle_sf <- create_circle_plate() |> cast_packing_poly()
+glyph_sf <- glyph("s") |> cast_font_sf()
 }

@@ -7,9 +7,9 @@
 #' @export
 #'
 #' @examples
-#' glyph("s") %>% font_increase(10)
+#' glyph("s") |> font_increase(10)
 font_increase <- function(font_df, increase) {
-  font_df %>%
+  font_df |>
     dplyr::mutate(x = x * increase, y = y * increase)
 }
 
@@ -23,9 +23,9 @@ font_increase <- function(font_df, increase) {
 #' @export
 #'
 #' @examples
-#' glyph("s") %>% font_increase(10) %>% font_center()
+#' glyph("s") |> font_increase(10) |> font_center()
 font_center <- function(font_df) {
-  font_df %>%
+  font_df |>
     dplyr::mutate_at(dplyr::vars(x, y), scale, scale = FALSE)
 }
 
@@ -59,7 +59,7 @@ prop_circle_height <- function(prop, circle) {
 font_rescale <- function(font_df, circle_df, prop = 0.8) {
   new_font_size <- prop_circle_height(prop, circle_df)
 
-  font_df %>%
-    font_increase(new_font_size) %>%
+  font_df |>
+    font_increase(new_font_size) |>
     font_center()
 }

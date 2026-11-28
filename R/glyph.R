@@ -26,7 +26,7 @@ glyph <- function(glyph, family = "serif", face = "regular", nseg = 10) {
     family = family,
     face = face,
     nseg = nseg
-  ) %>%
-    dplyr::mutate(glyph = glyph) %>%
+  ) |>
+    dplyr::mutate(glyph = glyph) |>
     tibble::as_tibble()
 }

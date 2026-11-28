@@ -14,7 +14,7 @@ ishihara_data <- function(text, text_prop = 0.5) {
   # Convert circles to an `sf` spatial object.
   circle_plate_sf <- cast_packing_poly(circle_plate)
   # Pull in a vector font (and resize the font)
-  letter <- glyph(text) %>% font_rescale(circle_plate, prop = text_prop)
+  letter <- glyph(text) |> font_rescale(circle_plate, prop = text_prop)
   # Convert that font into an SF object
   letter_sf <- cast_font_sf(letter)
   # Overlay the two SF objects and see where they intersect

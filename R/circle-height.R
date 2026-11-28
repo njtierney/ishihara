@@ -12,15 +12,15 @@ circle_height <- function(x) {
 #' @rdname circle_height
 #' @export
 circle_height.sf <- function(x) {
-  range(sf::st_bbox(x)["ymin"], sf::st_bbox(x)["ymax"]) %>%
-    diff() %>%
+  range(sf::st_bbox(x)["ymin"], sf::st_bbox(x)["ymax"]) |>
+    diff() |>
     round()
 }
 
 #' @rdname circle_height
 #' @export
 circle_height.data.frame <- function(x) {
-  range(x$y) %>%
-    round() %>%
+  range(x$y) |>
+    round() |>
     diff()
 }

@@ -18,5 +18,5 @@ data.frame increased by a given increase size
 Font increase
 }
 \examples{
-glyph("s") \%>\% font_increase(10)
+glyph("s") |> font_increase(10)
 }

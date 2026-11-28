@@ -2,7 +2,6 @@
 
 S3method(circle_height,data.frame)
 S3method(circle_height,sf)
-export("%>%")
 export(cast_font_sf)
 export(cast_packing_poly)
 export(circle_height)
@@ -18,4 +17,3 @@ export(is_sf_within)
 export(ishihara_data)
 export(overlay_text_in_circle)
 export(prop_circle_height)
-importFrom(magrittr,"%>%")
