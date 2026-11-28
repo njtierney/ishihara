@@ -14,8 +14,8 @@ ishihara_data(text, text_prop = 0.5)
 }}
 }
 \value{
-ishihara plate with packed circles that are marked
-with whether the text overlays on the circles
+data frame of packed circles (columns \code{id}, \code{x}, \code{y}) with an
+\code{in_text} column marking whether the text overlays each circle
 }
 \description{
 Create Ishihara data

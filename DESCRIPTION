@@ -12,7 +12,6 @@ Imports:
     dplyr,
     ggplot2,
     packcircles,
-    sf,
     systemfonts,
     tibble
 Suggests: 

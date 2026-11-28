@@ -35,16 +35,14 @@ devtools::install_github("njtierney/ishihara")
 ```
 ## Proof of Concept
 
-I had an idea on how I could maybe create this kind of figure in R, using 
-spatial tools. The general process is:
+I had an idea on how I could maybe create this kind of figure in R. The
+general process is:
 
 1. Create a bunch of circles with `packcircles`
-2. Convert that to an SF object
-3. Pull in a vector font from `gridfont`
-4. Convert that font into an SF object
-5. Overlay the two SF objects and see where they intersect
-6. Plot the circles that are intersected by the text
-7. Change the colour palette in ggplot2 to see the impact of colourblindness
+2. Pull in a glyph outline with `systemfonts`
+3. Flag the circles that intersect the font outline
+4. Plot the circles that are intersected by the text
+5. Change the colour palette in ggplot2 to see the impact of colourblindness
 
 ```{r example}
 library(ishihara)
@@ -64,4 +62,3 @@ gg_ishihara + scale_fill_viridis_d()
 gg_ishihara + scale_fill_manual(values = c("black", "grey90"))
 gg_ishihara + scale_fill_manual(values = c("red", "green"))
 ```
-
