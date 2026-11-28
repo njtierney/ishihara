@@ -16,7 +16,6 @@ knitr::opts_chunk$set(
 
 ```{r pkgs}
 library(dplyr)
-library(purrr)
 library(sf)
 library(packcircles)
 library(ggplot2)
@@ -54,7 +53,7 @@ circle_plate_sf <- cast_packing_poly(circle_plate)
 # 3. Pull in a vector font (and resize the font)
 
 ```{r}
-letter_s <- glyph("s") %>% font_rescale(circle_plate)
+letter_s <- glyph("s") |> font_rescale(circle_plate)
 ```
 
 # 4. Convert that font into an SF object 
@@ -84,4 +83,3 @@ gg_ishihara <- ggplot(overlayed_circle) +
 ```{r plot-multiple-colours}
 gg_ishihara + scale_fill_viridis_d()
 ```
-

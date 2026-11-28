@@ -16,5 +16,5 @@ font_center(font_df)
 Centers a font around 0
 }
 \examples{
-glyph("s") \%>\% font_increase(10) \%>\% font_center()
+glyph("s") |> font_increase(10) |> font_center()
 }

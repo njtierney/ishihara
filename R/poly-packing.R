@@ -10,15 +10,12 @@
 #' @examples
 #' # create a bunch of triangles that do not overlap
 #' create_poly_packings(areas = c(1:2), n_points = 3)
-create_poly_packings <- function(areas,
-                                 n_points){
-
+create_poly_packings <- function(areas, n_points) {
   n_circles <- length(areas)
 
-  areas %>%
-    sample(n_circles) %>%
-    packcircles::circleProgressiveLayout() %>%
-    packcircles::circleLayoutVertices(npoints = n_points) %>%
+  areas |>
+    sample(n_circles) |>
+    packcircles::circleProgressiveLayout() |>
+    packcircles::circleLayoutVertices(npoints = n_points) |>
     tibble::as_tibble()
-
 }

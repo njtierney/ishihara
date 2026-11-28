@@ -7,11 +7,10 @@
 #' @export
 #'
 #' @examples
-#' glyph("s") %>% font_increase(10)
-font_increase <- function(font_df, increase){
-  font_df %>%
-    dplyr::mutate(x = x * increase,
-                  y = y * increase)
+#' glyph("s") |> font_increase(10)
+font_increase <- function(font_df, increase) {
+  font_df |>
+    dplyr::mutate(x = x * increase, y = y * increase)
 }
 
 #' Font Center
@@ -24,9 +23,9 @@ font_increase <- function(font_df, increase){
 #' @export
 #'
 #' @examples
-#' glyph("s") %>% font_increase(10) %>% font_center()
-font_center <- function(font_df){
-  font_df %>%
+#' glyph("s") |> font_increase(10) |> font_center()
+font_center <- function(font_df) {
+  font_df |>
     dplyr::mutate_at(dplyr::vars(x, y), scale, scale = FALSE)
 }
 
@@ -41,7 +40,7 @@ font_center <- function(font_df){
 #' @examples
 #' circle_plate <- create_circle_plate()
 #' prop_circle_height(0.8, circle_plate)
-prop_circle_height <- function(prop, circle){
+prop_circle_height <- function(prop, circle) {
   prop * circle_height(circle) * 2
 }
 
@@ -57,12 +56,10 @@ prop_circle_height <- function(prop, circle){
 #' circle_plate <- create_circle_plate()
 #' letter_s_bigger <- font_rescale(letter_s, circle_plate)
 #' @export
-font_rescale <- function(font_df,
-                         circle_df,
-                         prop = 0.8){
+font_rescale <- function(font_df, circle_df, prop = 0.8) {
   new_font_size <- prop_circle_height(prop, circle_df)
 
-  font_df %>%
-    font_increase(new_font_size) %>%
+  font_df |>
+    font_increase(new_font_size) |>
     font_center()
 }
