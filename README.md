@@ -40,24 +40,18 @@ general process is:
 5.  Change the colour palette in ggplot2 to see the impact of
     colourblindness
 
-``` r
-library(ishihara)
-## basic example code
-library(ggplot2)
-```
-
 I’m still working through the details of the implementation and
 usability, but the general idea is to create something like this:
 
 ``` r
+library(ishihara)
+library(ggplot2)
+
 set.seed(2020-05-10)
-cb_1 <- ishihara_data("1")
-gg_ishihara <- gg_ishihara(cb_1)
-gg_ishihara
-gg_ishihara + scale_fill_brewer(palette = "Dark2")
-gg_ishihara + scale_fill_viridis_d()
-gg_ishihara + scale_fill_manual(values = c("black", "grey90"))
-gg_ishihara + scale_fill_manual(values = c("red", "green"))
+gg_ishihara(ishihara_data("x"))
+gg_ishihara(ishihara_data("8"))
+gg_ishihara(ishihara_data("x"), text_hue = 0, background_hue = 120)
+gg_ishihara(ishihara_data("8"), text_hue = 220, background_hue = 45)
 ```
 
-<img src="man/figures/README-ishihara-example-1.png" alt="" width="20%" /><img src="man/figures/README-ishihara-example-2.png" alt="" width="20%" /><img src="man/figures/README-ishihara-example-3.png" alt="" width="20%" /><img src="man/figures/README-ishihara-example-4.png" alt="" width="20%" /><img src="man/figures/README-ishihara-example-5.png" alt="" width="20%" />
+<img src="man/figures/README-ishihara-example-1.png" alt="" width="20%" /><img src="man/figures/README-ishihara-example-2.png" alt="" width="20%" /><img src="man/figures/README-ishihara-example-3.png" alt="" width="20%" /><img src="man/figures/README-ishihara-example-4.png" alt="" width="20%" />
