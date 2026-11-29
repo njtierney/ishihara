@@ -49,7 +49,11 @@ general process is:
 
 I'm still working through the details of the implementation and usability, but the general idea is to create something like this:
 
-```{r ishihara-example, fig.show="hold", out.width = "20%"}
+```{r ishihara-example}
+#| fig-show: hold
+#| out-width: 20%
+#| fig-width: 5
+#| fig-height: 5
 library(ishihara)
 library(ggplot2)
 
