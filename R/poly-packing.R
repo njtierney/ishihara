@@ -1,15 +1,5 @@
-#' Create polygons of a given area that do not overlap
-#'
-#' @param areas numeric vector of areas
-#' @param n_points number of points to create the polygon. Three = triangle,
-#'   and about 50 or more gives a convincing circle.
-#'
-#' @return tibble of x, y coords of the points, and id, identifying each polygon
-#'
-#' @export
-#' @examples
-#' # create a bunch of triangles that do not overlap
-#' create_poly_packings(areas = c(1:2), n_points = 3)
+# Create polygons of given areas that don't overlap. Three points gives a
+# triangle, and about 50 or more gives a convincing circle.
 create_poly_packings <- function(areas, n_points) {
   n_circles <- length(areas)
 

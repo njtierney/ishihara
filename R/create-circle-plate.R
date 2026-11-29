@@ -1,10 +1,4 @@
-#' Create a plate of circles on which the ishihara plate will be created
-#'
-#' @return data.frame of circles
-#' @export
-#'
-#' @examples
-#' circle_plate <- create_circle_plate()
+# Create a plate of 1000 randomly sized, non-overlapping circles
 create_circle_plate <- function() {
   circle_vec <- sample(x = (c(25, 50, 125) / 100), size = 1000, replace = TRUE)
 
