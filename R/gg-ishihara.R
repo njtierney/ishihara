@@ -38,5 +38,6 @@ gg_ishihara <- function(
     ) +
     ggplot2::scale_fill_identity() +
     ggplot2::theme_void() +
+    ggplot2::coord_fixed() +
     ggplot2::theme(legend.position = "none")
 }
