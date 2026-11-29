@@ -1,6 +1,6 @@
 test_that("glyph() returns outline coordinates for one character", {
   s <- glyph("s")
-  expect_s3_class(s, "tbl_df")
+  expect_s3_class(s, "data.frame")
   expect_named(s, c("glyph", "contour", "x", "y"))
   expect_equal(unique(s$glyph), "s")
   expect_gt(nrow(s), 0)

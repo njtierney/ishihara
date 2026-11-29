@@ -26,10 +26,14 @@ gg_ishihara <- function(
     l = stats::runif(n, min = lightness[[1]], max = lightness[[2]])
   )
 
-  vertices <- overlayed_circle |>
-    packcircles::circleLayoutVertices(npoints = n_points, idcol = "id") |>
-    dplyr::left_join(overlayed_circle[c("id", "in_text", "fill")], by = "id") |>
-    tibble::as_tibble()
+  vertices <- packcircles::circleLayoutVertices(
+    overlayed_circle,
+    npoints = n_points,
+    idcol = "id"
+  )
+  match_id <- match(vertices$id, overlayed_circle$id)
+  vertices$in_text <- overlayed_circle$in_text[match_id]
+  vertices$fill <- overlayed_circle$fill[match_id]
 
   ggplot2::ggplot(vertices) +
     ggplot2::geom_polygon(

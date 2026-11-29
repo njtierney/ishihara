@@ -42,5 +42,5 @@ glyph <- function(glyph, family = "serif", face = "regular", tolerance = 0.02) {
 
   outlines$glyph <- info$glyph[outlines$glyph]
 
-  tibble::as_tibble(outlines)
+  outlines
 }
