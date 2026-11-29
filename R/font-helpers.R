@@ -12,7 +12,7 @@ font_center <- function(font_df) {
 
 # Height spanned by the circle plate
 circle_height <- function(circle) {
-  diff(round(range(circle$y)))
+  diff(round(range(circle$y - circle$radius, circle$y + circle$radius)))
 }
 
 prop_circle_height <- function(prop, circle) {

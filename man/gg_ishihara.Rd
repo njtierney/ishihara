@@ -4,10 +4,13 @@
 \alias{gg_ishihara}
 \title{Plot the ishihara plate}
 \usage{
-gg_ishihara(overlayed_circle)
+gg_ishihara(overlayed_circle, n_points = 50)
 }
 \arguments{
-\item{overlayed_circle}{overlayed circle}
+\item{overlayed_circle}{data frame of packed circles, as created by
+\code{\link[=ishihara_data]{ishihara_data()}}, with \code{x}, \code{y}, \code{radius}, and \code{in_text} columns}
+
+\item{n_points}{number of vertices used to draw each circle}
 }
 \description{
 Plot the ishihara plate
