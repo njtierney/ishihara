@@ -14,11 +14,9 @@ License: MIT + file LICENSE
 Depends: 
     R (>= 4.1.0)
 Imports: 
-    dplyr,
     ggplot2,
     packcircles,
-    systemfonts,
-    tibble
+    systemfonts
 Suggests: 
     knitr,
     rmarkdown,
