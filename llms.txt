@@ -1,0 +1,66 @@
+# ishihara
+
+The goal of ishihara is to create an [Ishihara
+test](https://en.wikipedia.org/wiki/Ishihara_test), which can help
+assess colourblindness.
+
+There are a few implementations of this test around the web, but I
+haven’t seen one that worked for R, so here is my crack at implementing
+it.
+
+Note that this is a work in progress, don’t use it for proper testing.
+
+## Installation
+
+The development version from [GitHub](https://github.com/) with:
+
+``` r
+
+# install.packages("devtools")
+devtools::install_github("njtierney/ishihara")
+```
+
+## Proof of Concept
+
+I had an idea on how I could maybe create this kind of figure in R. The
+general process is:
+
+1.  Create a bunch of circles with `packcircles`
+2.  Pull in a glyph outline with `systemfonts`
+3.  Flag the circles that intersect the font outline
+4.  Plot the circles that are intersected by the text
+5.  Change the colour palette in ggplot2 to see the impact of
+    colourblindness
+
+I’m still working through the details of the implementation and
+usability, but the general idea is to create something like this:
+
+``` r
+
+library(ishihara)
+library(ggplot2)
+
+set.seed(2020-05-10)
+gg_ishihara(ishihara_data("x"))
+gg_ishihara(ishihara_data("8"))
+gg_ishihara(ishihara_data("x"), text_hue = 0, background_hue = 120)
+gg_ishihara(ishihara_data("8"), text_hue = 220, background_hue = 45)
+```
+
+![](reference/figures/README-ishihara-example-1.png)![](reference/figures/README-ishihara-example-2.png)![](reference/figures/README-ishihara-example-3.png)![](reference/figures/README-ishihara-example-4.png)
+
+# Package index
+
+## All functions
+
+- [`gg_ishihara()`](https://njtierney.github.io/ishihara/reference/gg_ishihara.md)
+  : Plot the ishihara plate
+- [`ishihara_data()`](https://njtierney.github.io/ishihara/reference/ishihara_data.md)
+  : Create Ishihara data
+
+# Articles
+
+### All vignettes
+
+- [Proof of
+  Concept](https://njtierney.github.io/ishihara/articles/proof-of-concept.md):
