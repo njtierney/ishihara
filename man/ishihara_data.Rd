@@ -4,14 +4,15 @@
 \alias{ishihara_data}
 \title{Create Ishihara data}
 \usage{
-ishihara_data(text, text_prop = 0.5)
+ishihara_data(text, text_prop = 0.8, n = 1000)
 }
 \arguments{
-\item{text}{character vector, only one character}
+\item{text}{string of one or more characters to hide in the plate}
 
-\item{text_prop}{\itemize{
-\item proportion of height of the text
-}}
+\item{text_prop}{proportion of the plate filled by the text; the text is
+scaled so its bounding box fits the plate in both dimensions}
+
+\item{n}{number of circles in the plate}
 }
 \value{
 data frame of packed circles (columns \code{id}, \code{x}, \code{y}, \code{radius})

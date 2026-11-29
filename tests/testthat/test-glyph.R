@@ -11,6 +11,19 @@ test_that("glyph() identifies multiple contours", {
   expect_gt(length(unique(o$contour)), 1)
 })
 
-test_that("glyph() errors with more than one character", {
-  expect_snapshot(glyph("ab"), error = TRUE)
+test_that("glyph() combines multiple characters side by side", {
+  ab <- glyph("ab")
+  expect_equal(unique(ab$glyph), c("a", "b"))
+  expect_gt(min(ab$x[ab$glyph == "b"]), max(ab$x[ab$glyph == "a"]))
+})
+
+test_that("glyph() gives each character unique contour ids", {
+  o <- glyph("o")
+  oo <- glyph("oo")
+  expect_equal(length(unique(oo$contour)), 2 * length(unique(o$contour)))
+})
+
+test_that("glyph() skips characters without outlines", {
+  a_b <- glyph("a b")
+  expect_equal(unique(a_b$glyph), c("a", "b"))
 })
