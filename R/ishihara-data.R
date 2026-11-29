@@ -3,8 +3,8 @@
 #' @param text character vector, only one character
 #' @param text_prop - proportion of height of the text
 #'
-#' @return data frame of packed circles (columns `id`, `x`, `y`) with an
-#'   `in_text` column marking whether the text overlays each circle
+#' @return data frame of packed circles (columns `id`, `x`, `y`, `radius`)
+#'   with an `in_text` column marking whether the text overlays each circle
 #' @export
 #'
 #' @examples
