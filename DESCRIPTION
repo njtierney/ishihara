@@ -30,3 +30,4 @@ Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
+URL: https://njtierney.github.io/ishihara/

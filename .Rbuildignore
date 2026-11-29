@@ -6,3 +6,7 @@
 ^[.]?air[.]toml$
 ^\.vscode$
 ^AGENTS\.md$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^\.github$
