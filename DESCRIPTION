@@ -1,10 +1,15 @@
 Package: ishihara
-Title: What the Package Does (One Line, Title Case)
+Title: Generate Ishihara Colour Vision Test Plates
 Version: 0.0.1.9000
 Authors@R: 
     person("Nicholas", "Tierney", , "nicholas.tierney@gmail.com", role = c("aut", "cre"),
-           comment = c(ORCID = "https://orcid.org/0000-0003-1460-8722"))
-Description: What the package does (one paragraph).
+           comment = c(ORCID = "https://orcid.org/0000-0003-1460-8722")),
+    person("Hadley", "Wickham", , "hadley@posit.co", role = "ctb",
+           comment = c(ORCID = "https://orcid.org/0000-0003-4757-117X"))
+Description: Generate Ishihara-style colour vision deficiency test
+    plates with ggplot2. Packs a circle with smaller circles using
+    colour palettes that simulate how the plate appears to people with
+    and without colour vision deficiencies.
 License: MIT + file LICENSE
 Depends: 
     R (>= 4.1.0)
